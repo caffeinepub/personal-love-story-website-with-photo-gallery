@@ -1,11 +1,13 @@
 # Specification
 
 ## Summary
-**Goal:** Publish the current Love Story page content via the existing Publish flow, persist it in the backend, and load the published version on a fresh session when no local draft exists.
+**Goal:** Ensure the Love Story page always shows backend-published content by default, while still supporting local drafts that are only applied when explicitly loaded by the user.
 
 **Planned changes:**
-- Ensure the existing “Publish” action serializes and stores the current LoveStoryContent in the backend.
-- Ensure fetching published content returns a non-null value after publishing.
-- Update initial load behavior so that when there is no local draft, the page renders using the backend’s published content (instead of defaults).
+- Update Love Story page initialization so published LoveStory content is fetched and rendered by default, even if a localStorage draft (`love-story-edits`) exists.
+- Keep a consistent loading state while fetching published content, regardless of draft presence.
+- Add draft management controls in the edit toolbar when a local draft exists: “Load Draft” (apply draft to current page state for editing) and “Discard Draft” (delete local draft from localStorage without changing the currently displayed published content).
+- Adjust draft persistence behavior so “Save Draft” and photo uploads continue to write to localStorage, but drafts do not auto-apply on refresh/new tab unless the user explicitly loads them.
+- After successful publish, add a clear English UI path to prevent stale drafts from causing confusion (either offer a one-click discard draft action, or automatically clear the draft only after publish succeeds with an English confirmation).
 
-**User-visible outcome:** Clicking “Publish” shows “Published successfully.”, and after clearing local draft/localStorage and reloading, the Love Story page displays the last published content.
+**User-visible outcome:** Opening the site shows the published Love Story (or the default template if nothing is published). If a local draft exists, it won’t override the page unless the user chooses “Load Draft,” and the user can discard the draft at any time (including after publishing) to avoid reverting visuals.

@@ -22,25 +22,10 @@ export function useEditableLoveStoryContent() {
     }
   }, []);
 
-  // Load saved edits from localStorage on mount
+  // On mount, only detect if draft exists - DO NOT auto-apply it
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        // Validate structure before applying
-        if (parsed && typeof parsed === 'object' && parsed.hero && parsed.ourStory) {
-          setContent(parsed);
-          setHasDraftState(true);
-        }
-      } else {
-        setHasDraftState(false);
-      }
-    } catch (error) {
-      console.error('Failed to load saved edits:', error);
-      setHasDraftState(false);
-    }
-  }, []);
+    setHasDraftState(checkDraftExists());
+  }, [checkDraftExists]);
 
   // Save edits to localStorage with error handling
   const saveContent = (newContent: LoveStoryContent): SaveResult => {
@@ -79,6 +64,52 @@ export function useEditableLoveStoryContent() {
     // Don't update hasDraftState - only localStorage changes should affect it
   };
 
+  // Load draft from localStorage into memory
+  const loadDraft = (): SaveResult => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        // Validate structure before applying
+        if (parsed && typeof parsed === 'object' && parsed.hero && parsed.ourStory) {
+          setContent(parsed);
+          return { success: true };
+        } else {
+          return {
+            success: false,
+            error: 'Draft is corrupted or invalid.'
+          };
+        }
+      } else {
+        return {
+          success: false,
+          error: 'No draft found.'
+        };
+      }
+    } catch (error) {
+      console.error('Failed to load draft:', error);
+      return {
+        success: false,
+        error: 'Failed to load draft. Please try again.'
+      };
+    }
+  };
+
+  // Discard draft from localStorage without resetting in-memory content
+  const discardDraft = (): SaveResult => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      setHasDraftState(false);
+      return { success: true };
+    } catch (error) {
+      console.error('Failed to discard draft:', error);
+      return {
+        success: false,
+        error: 'Failed to discard draft. Please try again.'
+      };
+    }
+  };
+
   // Reset to default content
   const resetToDefaults = () => {
     try {
@@ -102,6 +133,8 @@ export function useEditableLoveStoryContent() {
     saveContent,
     saveDraft,
     setContentInMemory,
+    loadDraft,
+    discardDraft,
     resetToDefaults,
     hasEdits: hasEdits(),
     hasDraft: hasDraftState,

@@ -11,6 +11,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { AlertCircle, CheckCircle } from 'lucide-react';
 import { useActor } from '../hooks/useActor';
 import { type LoveStoryContent } from '../content/loveStoryContent';
+import { loveStoryContent } from '../content/loveStoryContent';
 
 export function LoveStorySinglePage() {
   const {
@@ -20,6 +21,8 @@ export function LoveStorySinglePage() {
     saveContent,
     saveDraft,
     setContentInMemory,
+    loadDraft,
+    discardDraft,
     resetToDefaults,
     hasEdits,
     hasDraft,
@@ -42,28 +45,32 @@ export function LoveStorySinglePage() {
   const [feedbackMessage, setFeedbackMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [hasLoadedPublished, setHasLoadedPublished] = useState(false);
 
-  // Load published content if no local draft exists
+  // Always load published content on mount (regardless of draft existence)
   useEffect(() => {
-    // Only load published content once when:
-    // 1. No local draft exists
-    // 2. Published content query has succeeded
-    // 3. We haven't already loaded published content
-    if (!hasDraft && isPublishedSuccess && !hasLoadedPublished) {
+    // Only load published content once when query has succeeded
+    if (isPublishedSuccess && !hasLoadedPublished) {
       if (publishedContent) {
         try {
           const parsed: LoveStoryContent = JSON.parse(publishedContent);
           // Validate structure before applying
           if (parsed && typeof parsed === 'object' && parsed.hero && parsed.ourStory) {
             setContentInMemory(parsed);
+          } else {
+            // Invalid published content, fall back to defaults
+            setContentInMemory(loveStoryContent);
           }
         } catch (error) {
           console.error('Failed to parse published content:', error);
           // Keep default content from loveStoryContent.ts
+          setContentInMemory(loveStoryContent);
         }
+      } else {
+        // No published content, use defaults
+        setContentInMemory(loveStoryContent);
       }
       setHasLoadedPublished(true);
     }
-  }, [hasDraft, publishedContent, isPublishedSuccess, hasLoadedPublished, setContentInMemory]);
+  }, [publishedContent, isPublishedSuccess, hasLoadedPublished, setContentInMemory]);
 
   const { hero, ourStory, timeline, gallery, closingNote } = content;
 
@@ -120,6 +127,36 @@ export function LoveStorySinglePage() {
     setTimeout(() => setFeedbackMessage(null), 3000);
   };
 
+  const handleLoadDraft = () => {
+    setFeedbackMessage(null);
+
+    const result = loadDraft();
+    
+    if (result.success) {
+      setFeedbackMessage({ type: 'success', text: 'Draft loaded successfully.' });
+    } else {
+      setFeedbackMessage({ type: 'error', text: result.error || 'Failed to load draft.' });
+    }
+
+    // Clear feedback after 3 seconds
+    setTimeout(() => setFeedbackMessage(null), 3000);
+  };
+
+  const handleDiscardDraft = () => {
+    setFeedbackMessage(null);
+
+    const result = discardDraft();
+    
+    if (result.success) {
+      setFeedbackMessage({ type: 'success', text: 'Draft discarded successfully.' });
+    } else {
+      setFeedbackMessage({ type: 'error', text: result.error || 'Failed to discard draft.' });
+    }
+
+    // Clear feedback after 3 seconds
+    setTimeout(() => setFeedbackMessage(null), 3000);
+  };
+
   const handlePublish = async () => {
     if (!actor) {
       setFeedbackMessage({ type: 'error', text: 'Unable to connect to backend. Please try again.' });
@@ -141,7 +178,14 @@ export function LoveStorySinglePage() {
       
       // Verify the published content is non-null
       if (refetchResult.data) {
-        setFeedbackMessage({ type: 'success', text: 'Published successfully.' });
+        // Clear the local draft after successful publish
+        const discardResult = discardDraft();
+        
+        if (discardResult.success) {
+          setFeedbackMessage({ type: 'success', text: 'Published successfully. Local draft cleared.' });
+        } else {
+          setFeedbackMessage({ type: 'success', text: 'Published successfully.' });
+        }
       } else {
         // Published but readback returned null - still show success but log warning
         console.warn('Published content saved but readback returned null');
@@ -164,11 +208,8 @@ export function LoveStorySinglePage() {
     }
   };
 
-  // Show loading state only when:
-  // 1. No local draft exists
-  // 2. Published content is still loading
-  // 3. We haven't loaded published content yet
-  const shouldShowLoading = !hasDraft && isLoadingPublished && !hasLoadedPublished;
+  // Show loading state while published content is being fetched
+  const shouldShowLoading = isLoadingPublished && !hasLoadedPublished;
 
   if (shouldShowLoading) {
     return (
@@ -189,8 +230,11 @@ export function LoveStorySinglePage() {
         onToggleEditMode={() => setIsEditMode(!isEditMode)}
         onReset={resetToDefaults}
         hasEdits={hasEdits}
+        hasDraft={hasDraft}
         onSaveDraft={handleSaveDraft}
         onPublish={handlePublish}
+        onLoadDraft={handleLoadDraft}
+        onDiscardDraft={handleDiscardDraft}
         isSavingDraft={isSavingDraft}
         isPublishing={isPublishing}
       />

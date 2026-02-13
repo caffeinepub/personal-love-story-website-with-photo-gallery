@@ -1,31 +1,96 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Love Story — Publish and Load Published Content (Frontend)",
+  "title": "Published-first Love Story rendering with explicit draft controls",
   "requirements": [
     {
-      "id": "REQ-14",
-      "summary": "Ensure Publish stores serialized LoveStoryContent and that fresh sessions load the published version when no local draft exists.",
+      "id": "REQ-15",
+      "summary": "Always default to rendering backend-published LoveStory content on load; do not auto-apply any localStorage draft on refresh/new tab.",
       "acceptanceCriteria": [
-        "When the user clicks the existing \"Publish\" button, the UI shows the existing success message \"Published successfully.\" and no errors.",
-        "A subsequent fetch of published content returns a non-null value from the backend.",
-        "On a fresh load (e.g., after clearing local draft/localStorage), the page renders using the published content rather than defaults."
+        "If localStorage contains an existing draft (key: \"love-story-edits\"), opening the site in a fresh tab still renders the published content (when published content exists).",
+        "If no published content exists on the backend, the site falls back to the default content from frontend/src/content/loveStoryContent.ts (and does not crash).",
+        "The loading state is shown while published content is being fetched, regardless of whether a local draft exists.",
+        "No user-facing text added/changed for this requirement appears in a non-English language."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useEditableLoveStoryContent.ts",
+          "operation": "modify",
+          "description": "Stop auto-loading and applying the localStorage draft on initial mount; instead only detect whether a draft exists and expose draft-related helpers without changing the initial displayed content (keep defaults until published content is applied)."
+        },
+        {
+          "path": "frontend/src/pages/LoveStorySinglePage.tsx",
+          "operation": "modify",
+          "description": "Update initial load flow to always fetch and apply published content when available (even if a local draft exists), show the loading state while published content is being fetched, and reliably fall back to default content when published content is null or fails to parse."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Add explicit edit-toolbar controls to load/apply a local draft and to discard/delete a local draft without resetting displayed content.",
+      "acceptanceCriteria": [
+        "When a local draft exists, the toolbar provides a clearly labeled control to \"Load Draft\" (or equivalent) that applies the local draft content to the page state.",
+        "When a local draft exists, the toolbar provides a clearly labeled control to \"Discard Draft\" (or equivalent) that deletes the local draft from localStorage and leaves the currently displayed published content on screen.",
+        "After discarding the draft and refreshing the page, the draft is not reapplied (i.e., the site still shows published content).",
+        "All labels, dialog titles, and confirmations for these controls are in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/editing/EditToolbar.tsx",
+          "operation": "modify",
+          "description": "Add optional draft-management UI controls (e.g., \"Load Draft\" and \"Discard Draft\") shown only when a local draft exists; use shadcn-ui Button and AlertDialog for actions/confirmations. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/LoveStorySinglePage.tsx",
+          "operation": "modify",
+          "description": "Wire the new toolbar controls: implement handlers to load/apply the local draft into in-memory page state for editing, and to discard/delete the local draft from localStorage while leaving the currently displayed content unchanged; pass hasDraft and callbacks into EditToolbar."
+        },
+        {
+          "path": "frontend/src/hooks/useEditableLoveStoryContent.ts",
+          "operation": "modify",
+          "description": "Expose explicit draft management functions: (a) load/apply draft from localStorage into in-memory content with validation, and (b) discard/delete draft from localStorage without resetting in-memory content to defaults; keep hasDraft state in sync with localStorage."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Keep draft persistence for editing (Save Draft and photo uploads) while ensuring drafts only affect displayed content when explicitly loaded by the user.",
+      "acceptanceCriteria": [
+        "Clicking \"Save Draft\" still writes the current in-memory LoveStoryContent to localStorage and shows the existing success/error feedback behavior.",
+        "Uploading photos via \"Select photos from computer\" still persists the updated gallery into the local draft storage (with existing validation/error handling).",
+        "A newly saved draft does not automatically take over the published view on a subsequent refresh unless the user explicitly loads the draft.",
+        "No changes are required to the backend publish API for this behavior to work."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useEditableLoveStoryContent.ts",
+          "operation": "modify",
+          "description": "Ensure saveDraft/saveContent behavior remains unchanged (still persists current in-memory content to localStorage and maintains existing error handling), while mount behavior no longer auto-applies drafts; ensure draft existence state updates correctly after save/discard."
+        },
+        {
+          "path": "frontend/src/pages/LoveStorySinglePage.tsx",
+          "operation": "modify",
+          "description": "Ensure photo uploads continue to persist gallery changes to the local draft via existing saveContent logic, and ensure the initial render after refresh/new tab continues to show published content unless the user explicitly loads the draft."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "After successful publish, prevent stale drafts from causing confusion by clearing drafts and/or providing a one-click discard action with clear English messaging.",
+      "acceptanceCriteria": [
+        "After a successful publish, the UI clearly informs the user how drafts affect what they see and provides a one-click way to discard the local draft (English text).",
+        "If the implementation chooses to automatically clear the local draft after publish, it must do so only after publish succeeds and must show an English confirmation message indicating the draft was cleared."
       ],
       "file_operations": [
         {
           "path": "frontend/src/pages/LoveStorySinglePage.tsx",
           "operation": "modify",
-          "description": "Harden the existing in-app Publish flow and first-load behavior: (1) when publishing, serialize current LoveStoryContent, call the backend via the existing actor, then perform a follow-up read (using the same actor/query) to confirm published content is non-null and refresh cached published content; keep the exact success text \"Published successfully.\" on success, and surface errors in English. (2) On fresh sessions with no local draft, avoid rendering default content before the published fetch resolves by adding a lightweight loading/empty-state gate, then hydrate in-memory content from the published JSON when available. Use the app’s existing backend connection infrastructure (core-infrastructure via useActor/react-query) and existing shadcn-ui Alert for feedback; verify the component's usage instructions before implementing."
+          "description": "After publish succeeds, automatically clear the local draft (only post-success) to prevent stale draft confusion and show an English success message indicating the publish succeeded and the local draft was cleared; ensure the displayed content remains the published content."
         },
         {
-          "path": "frontend/src/hooks/usePublishedLoveStoryContent.ts",
+          "path": "frontend/src/components/editing/EditToolbar.tsx",
           "operation": "modify",
-          "description": "Adjust the published-content react-query hook to better support the fresh-session publish→readback loop: expose any additional query state needed by the page (e.g., fetching/success flags), and ensure the query can be reliably refetched immediately after publish to retrieve the latest non-null published value (without changing user-facing text). Leverage core-infrastructure actor creation through useActor; verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/hooks/useEditableLoveStoryContent.ts",
-          "operation": "modify",
-          "description": "Refine draft-detection/hydration behavior to align with published-content bootstrapping: ensure the \"hasDraft\" signal used by the page accurately reflects localStorage state across resets/clears within the session and does not prevent loading published content when no draft exists. Keep all user-facing text in English."
+          "description": "Ensure there remains a one-click, clearly labeled English action to discard an existing local draft (for cases where a draft still exists post-publish, or when automatic clearing is not triggered due to publish failure); use shadcn-ui AlertDialog for confirmation. Verify the component's usage instructions before implementing."
         }
       ]
     }

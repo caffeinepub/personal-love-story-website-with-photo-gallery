@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Edit3, RotateCcw, Save, Upload } from 'lucide-react';
+import { Edit3, RotateCcw, Save, Upload, FileDown, Trash2 } from 'lucide-react';
 import { EditHelpDialog } from './EditHelpDialog';
 import {
   AlertDialog,
@@ -18,8 +18,11 @@ interface EditToolbarProps {
   onToggleEditMode: () => void;
   onReset: () => void;
   hasEdits: boolean;
+  hasDraft?: boolean;
   onSaveDraft?: () => void;
   onPublish?: () => void;
+  onLoadDraft?: () => void;
+  onDiscardDraft?: () => void;
   isSavingDraft?: boolean;
   isPublishing?: boolean;
 }
@@ -29,8 +32,11 @@ export function EditToolbar({
   onToggleEditMode, 
   onReset, 
   hasEdits,
+  hasDraft = false,
   onSaveDraft,
   onPublish,
+  onLoadDraft,
+  onDiscardDraft,
   isSavingDraft = false,
   isPublishing = false,
 }: EditToolbarProps) {
@@ -70,6 +76,47 @@ export function EditToolbar({
           <Upload className="w-4 h-4" />
           {isPublishing ? 'Publishing...' : 'Publish'}
         </Button>
+      )}
+
+      {hasDraft && onLoadDraft && (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onLoadDraft}
+          className="gap-2"
+          title="Load your saved draft"
+        >
+          <FileDown className="w-4 h-4" />
+          Load Draft
+        </Button>
+      )}
+
+      {hasDraft && onDiscardDraft && (
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className="gap-2" 
+              title="Discard your saved draft"
+            >
+              <Trash2 className="w-4 h-4" />
+              Discard Draft
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Discard Draft?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This will permanently delete your saved draft from local storage. Your currently displayed content will remain unchanged. This action cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={onDiscardDraft}>Discard Draft</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       )}
 
       {hasEdits && (

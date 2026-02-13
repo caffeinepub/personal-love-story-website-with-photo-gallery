@@ -1,10 +1,14 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 11,
+  "projectStateVersion": 13,
   "summary": "Build a personal website dedicated to the user's loved one, including the ability to display their pictures.",
-  "architectural_notes": [],
-  "known_issues": [],
-  "isFixRequest": false,
+  "architectural_notes": [
+    "Add a user-facing way to force viewing the published content (e.g., ignore/clear localStorage draft) to avoid apparent 'reverts' after publishing."
+  ],
+  "known_issues": [
+    "Published content appears to revert due to the app loading a localStorage draft and/or cached content; needs a built-in way to view published/clear draft."
+  ],
+  "isFixRequest": true,
   "existing_features": [
     {
       "id": "feature-create-a-single-page-personal-website-dedicated-to-the-user-s-loved-one-with-clear-editable-sections-hero-title-short-dedication-about-our-story-text-blocks-highlights-timeline-a-few-milestone-entries-photo-gallery-grid-lightbox-and-a-closing-note",
@@ -109,6 +113,38 @@
         "REQ-14"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-change-the-love-story-page-load-behavior-so-the-site-always-displays-the-backend-published-lovestory-content-by-default-even-when-a-localstorage-draft-exists-local-drafts-must-not-automatically-override-the-published-view-on-refresh-new-tab",
+      "title": "Change the Love Story page load behavior so the site always displays the backend-published LoveStory content by default, even when a localStorage draft exists; local drafts must not automatically override the published view on refresh/new tab.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-explicit-ui-control-in-the-edit-toolbar-for-draft-management-so-the-user-can-a-load-apply-the-local-draft-into-the-page-for-editing-and-b-discard-delete-the-local-draft-clearing-localstorage-without-resetting-to-the-default-template",
+      "title": "Add an explicit UI control in the edit toolbar for draft management so the user can (a) load/apply the local draft into the page for editing and (b) discard/delete the local draft (clearing localStorage) without resetting to the default template.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-editable-content-state-management-so-drafts-remain-supported-for-editing-save-draft-photo-uploads-persisting-to-draft-but-draft-persistence-is-only-applied-to-the-displayed-page-content-when-the-user-explicitly-chooses-to-load-it-per-req-16",
+      "title": "Update the editable content state management so drafts remain supported for editing (Save Draft, photo uploads persisting to draft), but draft persistence is only applied to the displayed page content when the user explicitly chooses to load it (per REQ-16).",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-a-successful-publish-action-provide-an-option-or-automatic-behavior-to-prevent-confusion-from-stale-drafts-by-ensuring-the-local-draft-cannot-cause-the-published-page-to-appear-reverted",
+      "title": "After a successful Publish action, provide an option (or automatic behavior) to prevent confusion from stale drafts by ensuring the local draft cannot cause the published page to appear reverted.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -142,6 +178,12 @@
       "reqIds": [
         "REQ-10"
       ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Disable or bypass local draft (localStorage) so the site always shows the published version by default (or provide a clear control to switch/clear draft)",
+      "reqIds": [],
       "status": "pending"
     }
   ],

@@ -1,49 +1,95 @@
 {
   "kind": "build_request",
-  "title": "Publish the current Love Story website version",
+  "title": "Always show published content and prevent local draft from overriding the live site",
   "priority": "high",
   "requirements": [
     {
-      "id": "REQ-14",
-      "text": "Publish the current Love Story page content using the existing in-app Publish flow, ensuring the backend stores the serialized LoveStoryContent and that the site loads the published version on a fresh session (when no local draft exists).",
-      "target": "both",
+      "id": "REQ-15",
+      "text": "Change the Love Story page load behavior so the site always displays the backend-published LoveStory content by default, even when a localStorage draft exists; local drafts must not automatically override the published view on refresh/new tab.",
+      "target": "frontend",
       "source": {
         "messageIds": [
-          "recent-messages-4"
+          "msg-6"
         ],
         "quotes": [
-          "YES PUBLISH THIS"
+          "YES"
         ]
       },
       "acceptanceCriteria": [
-        "When the user clicks the existing \"Publish\" button, the UI shows the existing success message \"Published successfully.\" and no errors.",
-        "A subsequent fetch of published content returns a non-null value from the backend.",
-        "On a fresh load (e.g., after clearing local draft/localStorage), the page renders using the published content rather than defaults."
+        "If localStorage contains an existing draft (key: \"love-story-edits\"), opening the site in a fresh tab still renders the published content (when published content exists).",
+        "If no published content exists on the backend, the site falls back to the default content from frontend/src/content/loveStoryContent.ts (and does not crash).",
+        "The loading state is shown while published content is being fetched, regardless of whether a local draft exists.",
+        "No user-facing text added/changed for this requirement appears in a non-English language."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Add an explicit UI control in the edit toolbar for draft management so the user can (a) load/apply the local draft into the page for editing and (b) discard/delete the local draft (clearing localStorage) without resetting to the default template.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "YES"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When a local draft exists, the toolbar provides a clearly labeled control to \"Load Draft\" (or equivalent) that applies the local draft content to the page state.",
+        "When a local draft exists, the toolbar provides a clearly labeled control to \"Discard Draft\" (or equivalent) that deletes the local draft from localStorage and leaves the currently displayed published content on screen.",
+        "After discarding the draft and refreshing the page, the draft is not reapplied (i.e., the site still shows published content).",
+        "All labels, dialog titles, and confirmations for these controls are in English."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Update the editable content state management so drafts remain supported for editing (Save Draft, photo uploads persisting to draft), but draft persistence is only applied to the displayed page content when the user explicitly chooses to load it (per REQ-16).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "YES"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking \"Save Draft\" still writes the current in-memory LoveStoryContent to localStorage and shows the existing success/error feedback behavior.",
+        "Uploading photos via \"Select photos from computer\" still persists the updated gallery into the local draft storage (with existing validation/error handling).",
+        "A newly saved draft does not automatically take over the published view on a subsequent refresh unless the user explicitly loads the draft.",
+        "No changes are required to the backend publish API for this behavior to work."
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "After a successful Publish action, provide an option (or automatic behavior) to prevent confusion from stale drafts by ensuring the local draft cannot cause the published page to appear reverted.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "YES"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After a successful publish, the UI clearly informs the user how drafts affect what they see and provides a one-click way to discard the local draft (English text).",
+        "If the implementation chooses to automatically clear the local draft after publish, it must do so only after publish succeeds and must show an English confirmation message indicating the draft was cleared."
       ]
     }
   ],
   "constraints": [
-    "Use English for all user-facing text.",
-    "Do not modify files under frontend/src/components/ui (read-only).",
-    "Backend must remain a single Motoko actor in backend/main.mo; only add migration logic if state schema changes (not expected for this request)."
+    "Do not modify any files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or anything inside frontend/src/components/ui (these paths are immutable).",
+    "Keep the backend as a single Motoko actor; no new backend services.",
+    "All user-facing text introduced or modified by this change must be in English."
   ],
   "nonGoals": [
-    "Adding new editing features beyond the existing Save Draft / Publish workflow.",
-    "Changing the visual theme or generated static assets.",
-    "Adding authentication/authorization rules beyond the current Internet Identity setup (if any)."
+    "Adding new authentication methods beyond Internet Identity.",
+    "Changing the backend data model or adding multi-user versioning/history for published content.",
+    "Implementing cache-busting/CDN strategies; this request is focused on eliminating local draft override behavior."
   ],
   "imageRequirements": {
     "required": [],
     "edits": []
-  },
-  "userProfileUpdate": {
-    "goalsToAdd": [],
-    "goalsToRemove": [],
-    "preferencesToAdd": [],
-    "preferencesToRemove": [],
-    "miscToAdd": [],
-    "miscToRemove": [],
-    "fieldsToSet": {},
-    "fieldsToDelete": []
   }
 }

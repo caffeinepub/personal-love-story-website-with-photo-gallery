@@ -1,27 +1,33 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-13T15:33:54.726Z",
-  "summary": "REQ-14 is partially supported: the diff adds backend storage/query for published content and frontend hydration of published content when no local draft exists. However, the diff summary does not provide enough evidence that the existing Publish button actually calls the backend to store the serialized LoveStoryContent and shows the exact success message.",
+  "generatedAt": "2026-02-13T15:46:05.088Z",
+  "summary": "Diff implements explicit draft management (Load/Discard) and changes Love Story page state to prefer published backend content on load, avoiding auto-applying localStorage drafts. However, publish-time draft handling/confirmation and an explicit loading UI while fetching published content are not clearly evidenced in the provided truncated diffs.",
   "missing_requirements": [
     {
-      "id": "REQ-14",
-      "requirement": "When the user clicks the existing \"Publish\" button, the app must store the serialized LoveStoryContent in the backend and show the existing success message \"Published successfully.\" with no errors.",
-      "reason": "The provided LoveStorySinglePage.tsx diff is truncated before the publish handler/toolbar logic, and no other shown diff snippet demonstrates a call to actor.savePublishedContent(...) nor the exact success message text.",
+      "id": "REQ-15",
+      "requirement": "The loading state is shown while published content is being fetched, regardless of whether a local draft exists.",
+      "reason": "The LoveStory page imports loading-related state (isLoadingPublished/isFetchingPublished) and Loader2, but the provided truncated diff does not show any conditional rendering that displays a loading state while the published content is being fetched.",
+      "evidence": [
+        "frontend/src/pages/LoveStorySinglePage.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "requirement": "After a successful Publish action, the UI must inform the user about drafts and provide a one-click way to discard the local draft, or automatically clear the draft only after publish succeeds with an English confirmation message.",
+      "reason": "The diff shows new draft load/discard controls and local draft persistence changes, but the provided truncated LoveStorySinglePage.tsx snippet does not include the publish handler implementation or any post-publish messaging/auto-clear behavior. Therefore this requirement cannot be verified as implemented from the evidence shown.",
       "evidence": [
         "frontend/src/pages/LoveStorySinglePage.tsx (truncated)",
-        "frontend/src/hooks/usePublishedLoveStoryContent.ts",
-        "backend/main.mo"
+        "frontend/src/components/editing/EditToolbar.tsx (truncated)"
       ]
     }
   ],
   "hallucinated_features": [],
-  "confidence": 0.64,
+  "confidence": 0.66,
   "changed_files": [
-    "backend/main.mo",
     "frontend-file-summaries.txt",
+    "frontend/src/components/editing/EditToolbar.tsx",
     "frontend/src/hooks/useEditableLoveStoryContent.ts",
-    "frontend/src/hooks/usePublishedLoveStoryContent.ts",
     "frontend/src/pages/LoveStorySinglePage.tsx",
     "project_state.json"
   ]

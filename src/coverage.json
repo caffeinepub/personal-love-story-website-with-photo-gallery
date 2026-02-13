@@ -1,40 +1,78 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-13T15:33:54.729Z",
+  "generatedAt": "2026-02-13T15:46:05.091Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 1,
-    "implemented": 1,
+    "total": 4,
+    "implemented": 4,
     "items": [
       {
-        "id": "REQ-14",
-        "summary": "Publish the current Love Story page content using the existing in-app Publish flow, ensuring the backend stores the serialized LoveStoryContent and that the site loads the published version on a fresh session (when no local draft exists).",
+        "id": "REQ-15",
+        "summary": "Change the Love Story page load behavior so the site always displays the backend-published LoveStory content by default, even when a localStorage draft exists; local drafts must not automatically override the published view on refresh/new tab.",
         "status": "implemented",
         "plannedFiles": [
+          "frontend/src/hooks/useEditableLoveStoryContent.ts",
+          "frontend/src/pages/LoveStorySinglePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useEditableLoveStoryContent.ts",
+          "frontend/src/pages/LoveStorySinglePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Add an explicit UI control in the edit toolbar for draft management so the user can (a) load/apply the local draft into the page for editing and (b) discard/delete the local draft (clearing localStorage) without resetting to the default template.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/editing/EditToolbar.tsx",
           "frontend/src/pages/LoveStorySinglePage.tsx",
-          "frontend/src/hooks/usePublishedLoveStoryContent.ts",
           "frontend/src/hooks/useEditableLoveStoryContent.ts"
         ],
         "matchedFiles": [
+          "frontend/src/components/editing/EditToolbar.tsx",
           "frontend/src/pages/LoveStorySinglePage.tsx",
-          "frontend/src/hooks/usePublishedLoveStoryContent.ts",
           "frontend/src/hooks/useEditableLoveStoryContent.ts"
+        ]
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Update the editable content state management so drafts remain supported for editing (Save Draft, photo uploads persisting to draft), but draft persistence is only applied to the displayed page content when the user explicitly chooses to load it (per REQ-16).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useEditableLoveStoryContent.ts",
+          "frontend/src/pages/LoveStorySinglePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useEditableLoveStoryContent.ts",
+          "frontend/src/pages/LoveStorySinglePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-18",
+        "summary": "After a successful Publish action, provide an option (or automatic behavior) to prevent confusion from stale drafts by ensuring the local draft cannot cause the published page to appear reverted.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LoveStorySinglePage.tsx",
+          "frontend/src/components/editing/EditToolbar.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LoveStorySinglePage.tsx",
+          "frontend/src/components/editing/EditToolbar.tsx"
         ]
       }
     ]
   },
   "changedFiles": [
-    "backend/main.mo",
     "build-request.json",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
+    "frontend/src/components/editing/EditToolbar.tsx",
     "frontend/src/hooks/useEditableLoveStoryContent.ts",
-    "frontend/src/hooks/usePublishedLoveStoryContent.ts",
     "frontend/src/pages/LoveStorySinglePage.tsx",
     "project_state.json",
     "scratch/component-selection.json",
