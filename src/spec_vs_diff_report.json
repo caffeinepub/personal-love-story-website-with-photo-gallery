@@ -1,0 +1,28 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T15:33:54.726Z",
+  "summary": "REQ-14 is partially supported: the diff adds backend storage/query for published content and frontend hydration of published content when no local draft exists. However, the diff summary does not provide enough evidence that the existing Publish button actually calls the backend to store the serialized LoveStoryContent and shows the exact success message.",
+  "missing_requirements": [
+    {
+      "id": "REQ-14",
+      "requirement": "When the user clicks the existing \"Publish\" button, the app must store the serialized LoveStoryContent in the backend and show the existing success message \"Published successfully.\" with no errors.",
+      "reason": "The provided LoveStorySinglePage.tsx diff is truncated before the publish handler/toolbar logic, and no other shown diff snippet demonstrates a call to actor.savePublishedContent(...) nor the exact success message text.",
+      "evidence": [
+        "frontend/src/pages/LoveStorySinglePage.tsx (truncated)",
+        "frontend/src/hooks/usePublishedLoveStoryContent.ts",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.64,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/hooks/useEditableLoveStoryContent.ts",
+    "frontend/src/hooks/usePublishedLoveStoryContent.ts",
+    "frontend/src/pages/LoveStorySinglePage.tsx",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T15:33:54.729Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 1,
+    "implemented": 1,
+    "items": [
+      {
+        "id": "REQ-14",
+        "summary": "Publish the current Love Story page content using the existing in-app Publish flow, ensuring the backend stores the serialized LoveStoryContent and that the site loads the published version on a fresh session (when no local draft exists).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LoveStorySinglePage.tsx",
+          "frontend/src/hooks/usePublishedLoveStoryContent.ts",
+          "frontend/src/hooks/useEditableLoveStoryContent.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LoveStorySinglePage.tsx",
+          "frontend/src/hooks/usePublishedLoveStoryContent.ts",
+          "frontend/src/hooks/useEditableLoveStoryContent.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/hooks/useEditableLoveStoryContent.ts",
+    "frontend/src/hooks/usePublishedLoveStoryContent.ts",
+    "frontend/src/pages/LoveStorySinglePage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

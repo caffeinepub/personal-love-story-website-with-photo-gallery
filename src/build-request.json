@@ -1,0 +1,49 @@
+{
+  "kind": "build_request",
+  "title": "Publish the current Love Story website version",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "text": "Publish the current Love Story page content using the existing in-app Publish flow, ensuring the backend stores the serialized LoveStoryContent and that the site loads the published version on a fresh session (when no local draft exists).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "recent-messages-4"
+        ],
+        "quotes": [
+          "YES PUBLISH THIS"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When the user clicks the existing \"Publish\" button, the UI shows the existing success message \"Published successfully.\" and no errors.",
+        "A subsequent fetch of published content returns a non-null value from the backend.",
+        "On a fresh load (e.g., after clearing local draft/localStorage), the page renders using the published content rather than defaults."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for all user-facing text.",
+    "Do not modify files under frontend/src/components/ui (read-only).",
+    "Backend must remain a single Motoko actor in backend/main.mo; only add migration logic if state schema changes (not expected for this request)."
+  ],
+  "nonGoals": [
+    "Adding new editing features beyond the existing Save Draft / Publish workflow.",
+    "Changing the visual theme or generated static assets.",
+    "Adding authentication/authorization rules beyond the current Internet Identity setup (if any)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

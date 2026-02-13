@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 11,
+  "summary": "Build a personal website dedicated to the user's loved one, including the ability to display their pictures.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-personal-website-dedicated-to-the-user-s-loved-one-with-clear-editable-sections-hero-title-short-dedication-about-our-story-text-blocks-highlights-timeline-a-few-milestone-entries-photo-gallery-grid-lightbox-and-a-closing-note",
+      "title": "Create a single-page personal website dedicated to the user’s loved one with clear, editable sections: Hero (title + short dedication), About/Our Story (text blocks), Highlights/Timeline (a few milestone entries), Photo Gallery (grid + lightbox), and a Closing Note.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-way-to-include-the-couple-s-pictures-in-the-website-by-supporting-both-a-local-static-images-shipped-with-the-frontend-and-b-external-image-urls-with-graceful-fallbacks-when-images-fail-to-load",
+      "title": "Add a simple way to include the couple’s pictures in the website by supporting both (a) local static images shipped with the frontend and (b) external image URLs, with graceful fallbacks when images fail to load.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-coherent-romantic-visual-theme-colors-typography-spacing-and-section-styling-and-apply-it-consistently-across-the-website-avoid-a-default-unstyled-look",
+      "title": "Implement a coherent romantic visual theme (colors, typography, spacing, and section styling) and apply it consistently across the website; avoid a default/unstyled look.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-design-assets-hero-background-and-small-decorative-elements-to-the-frontend-and-render-them-in-the-ui-as-part-of-the-theme-stored-under-frontend-public-assets-generated",
+      "title": "Add generated static design assets (hero background and small decorative elements) to the frontend and render them in the UI as part of the theme (stored under frontend/public/assets/generated).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-in-app-edit-mode-that-lets-the-user-modify-all-text-content-shown-on-the-single-page-love-story-site-hero-title-subtitle-dedication-our-story-title-paragraphs-timeline-title-entries-gallery-title-captions-alt-src-closing-note-title-message-signature-without-editing-source-code",
+      "title": "Add an in-app “Edit Mode” that lets the user modify all text content shown on the single-page love story site (Hero title/subtitle/dedication, Our Story title + paragraphs, Timeline title + entries, Gallery title + captions/alt/src, Closing Note title/message/signature) without editing source code.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-an-in-app-how-do-i-edit-the-writings-help-dialog-panel-that-explains-in-english-the-two-supported-ways-to-change-text-1-using-edit-mode-and-2-by-directly-editing-the-default-text-in-frontend-src-content-lovestorycontent-ts-for-permanent-source-controlled-changes",
+      "title": "Provide an in-app “How do I edit the writings?” help dialog/panel that explains, in English, the two supported ways to change text: (1) using Edit Mode, and (2) by directly editing the default text in frontend/src/content/loveStoryContent.ts for permanent source-controlled changes.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-select-photos-from-computer-control-in-the-gallery-section-that-lets-the-user-choose-one-or-more-image-files-from-their-device-and-immediately-adds-them-to-the-on-page-photo-gallery-grid",
+      "title": "Add a \"Select photos from computer\" control in the Gallery section that lets the user choose one or more image files from their device and immediately adds them to the on-page Photo Gallery grid.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-persist-user-selected-photos-as-part-of-the-editable-love-story-content-so-that-selected-photos-remain-available-after-refresh-using-the-existing-localstorage-based-edit-persistence",
+      "title": "Persist user-selected photos as part of the editable love story content so that selected photos remain available after refresh (using the existing localStorage-based edit persistence).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-handle-unsupported-files-and-oversized-selections-gracefully-with-clear-english-user-facing-error-messaging-without-breaking-the-gallery-rendering",
+      "title": "Handle unsupported files and oversized selections gracefully with clear, English user-facing error messaging without breaking the gallery rendering.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-clear-save-draft-action-in-the-ui-that-explicitly-saves-the-current-editable-love-story-content-to-localstorage-and-confirms-success-failure-with-english-user-facing-feedback",
+      "title": "Add a clear \"Save Draft\" action in the UI that explicitly saves the current editable love story content to localStorage and confirms success/failure with English user-facing feedback.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-publish-action-in-the-ui-that-publishes-the-current-draft-to-the-backend-and-confirms-success-failure-with-english-user-facing-feedback",
+      "title": "Add a \"Publish\" action in the UI that publishes the current draft to the backend and confirms success/failure with English user-facing feedback.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-load-and-display-the-published-love-story-content-by-default-while-keeping-the-existing-local-draft-behavior-for-editing",
+      "title": "Load and display the published love story content by default, while keeping the existing local draft behavior for editing.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-publish-the-current-love-story-page-content-using-the-existing-in-app-publish-flow-ensuring-the-backend-stores-the-serialized-lovestorycontent-and-that-the-site-loads-the-published-version-on-a-fresh-session-when-no-local-draft-exists",
+      "title": "Publish the current Love Story page content using the existing in-app Publish flow, ensuring the backend stores the serialized LoveStoryContent and that the site loads the published version on a fresh session (when no local draft exists).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a personal website dedicated to the user's loved one",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Include/display the couple's pictures on the website (e.g., gallery/sections for photos)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Provide a clear, simple way for the user to edit/modify the website text content (the 'writings')",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Enable uploading photos from the user's computer via a \"Select photos from computer\" button in the Photo Gallery section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement backend support for storing and serving a single \"published\" LoveStory content payload so the site can load the published version after refresh and across devices.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Personal love story website with photo gallery",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

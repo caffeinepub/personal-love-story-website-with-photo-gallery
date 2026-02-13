@@ -1,0 +1,33 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Love Story — Publish and Load Published Content (Frontend)",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "summary": "Ensure Publish stores serialized LoveStoryContent and that fresh sessions load the published version when no local draft exists.",
+      "acceptanceCriteria": [
+        "When the user clicks the existing \"Publish\" button, the UI shows the existing success message \"Published successfully.\" and no errors.",
+        "A subsequent fetch of published content returns a non-null value from the backend.",
+        "On a fresh load (e.g., after clearing local draft/localStorage), the page renders using the published content rather than defaults."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LoveStorySinglePage.tsx",
+          "operation": "modify",
+          "description": "Harden the existing in-app Publish flow and first-load behavior: (1) when publishing, serialize current LoveStoryContent, call the backend via the existing actor, then perform a follow-up read (using the same actor/query) to confirm published content is non-null and refresh cached published content; keep the exact success text \"Published successfully.\" on success, and surface errors in English. (2) On fresh sessions with no local draft, avoid rendering default content before the published fetch resolves by adding a lightweight loading/empty-state gate, then hydrate in-memory content from the published JSON when available. Use the app’s existing backend connection infrastructure (core-infrastructure via useActor/react-query) and existing shadcn-ui Alert for feedback; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/usePublishedLoveStoryContent.ts",
+          "operation": "modify",
+          "description": "Adjust the published-content react-query hook to better support the fresh-session publish→readback loop: expose any additional query state needed by the page (e.g., fetching/success flags), and ensure the query can be reliably refetched immediately after publish to retrieve the latest non-null published value (without changing user-facing text). Leverage core-infrastructure actor creation through useActor; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useEditableLoveStoryContent.ts",
+          "operation": "modify",
+          "description": "Refine draft-detection/hydration behavior to align with published-content bootstrapping: ensure the \"hasDraft\" signal used by the page accurately reflects localStorage state across resets/clears within the session and does not prevent loading published content when no draft exists. Keep all user-facing text in English."
+        }
+      ]
+    }
+  ]
+}
